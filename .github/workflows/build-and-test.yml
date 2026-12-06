@@ -1,15 +1,33 @@
 name: Backend application build and test
+
 on:
   push:
     branches:
       - main
+
 jobs:
   build-and-test-job:
     runs-on: windows-latest
+
     steps:
-        - name: Checkout code
-          uses: actions/checkout@v3
-        - name: Building the application
-          run: mvn clean install -DskipTests=true
-        - name: Testing the application 
-          run: mvn test
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Check Java version
+        run: java -version
+
+      - name: Check Maven version
+        run: mvn -version
+
+      - name: Building the application
+        run: mvn -B clean install -DskipTests
+
+      - name: Testing the application
+        run: mvn -B test
