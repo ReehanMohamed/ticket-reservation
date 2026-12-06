@@ -1,3 +1,4 @@
+
 name: Backend application build and test
 
 on:
@@ -8,6 +9,17 @@ on:
 jobs:
   build-and-test-job:
     runs-on: windows-latest
+
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand(\"ping\")'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
     steps:
       - name: Checkout code
@@ -20,14 +32,10 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Check Java version
-        run: java -version
-
-      - name: Check Maven version
-        run: mvn -version
-
       - name: Building the application
         run: mvn -B clean install -DskipTests
 
       - name: Testing the application
         run: mvn -B test
+        env:
+          MONGODB_URI: mongodb://localhost:27017/ticket_reservation_db
