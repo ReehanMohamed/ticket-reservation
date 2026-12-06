@@ -1,12 +1,15 @@
 name: Backend application build and test
 on:
-  workflow_dispatch:
-
+  push:
+    branches:
+      - main
 jobs:
   build-and-test-job:
     runs-on: windows-latest
     steps:
         - name: Checkout code
           uses: actions/checkout@v3
-        - name: Is code available?
-          run: ls
+        - name: Building the application
+          run: mvn clean install
+        - name: Testing the application 
+          run: mvn test
