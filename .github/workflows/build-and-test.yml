@@ -10,6 +10,6 @@ jobs:
         - name: Checkout code
           uses: actions/checkout@v3
         - name: Building the application
-          run: mvn clean install
+          run: mvn clean install -DskipTests=true
         - name: Testing the application 
           run: mvn test
