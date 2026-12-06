@@ -8,7 +8,7 @@ on:
 
 jobs:
   build-and-test-job:
-    runs-on: windows-latest
+    runs-on: linux-latest
 
     services:
       mongodb:
