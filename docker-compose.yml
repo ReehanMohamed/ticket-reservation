@@ -1,0 +1,24 @@
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: ticket-mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  app:
+    build: .
+    container_name: ticket-reservation
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/ticket_reservation_db
+    depends_on:
+      - mongodb
+
+volumes:
+  mongodb_data:
